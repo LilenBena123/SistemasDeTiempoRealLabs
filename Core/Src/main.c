@@ -49,9 +49,12 @@
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
-void MX_FREERTOS_Init(void);
-/* USER CODE BEGIN PFP */
 
+/* USER CODE BEGIN PFP */
+void BlinkLed1(void * pvParameters);
+void BlinkLed2(void * pvParameters);
+void BlinkLed3(void * pvParameters);
+void BlinkLed4(void * pvParameters);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -102,6 +105,11 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  xTaskCreate(BlinkLed1, "BlinkLed1", 100, NULL, 1, NULL);
+  xTaskCreate(BlinkLed2, "BlinkLed2", 100, NULL, 1, NULL);
+  xTaskCreate(BlinkLed3, "BlinkLed3", 100, NULL, 1, NULL);
+  xTaskCreate(BlinkLed4, "BlinkLed4", 100, NULL, 1, NULL);
+  vTaskStartScheduler();
   while (1)
   {
     /* USER CODE END WHILE */
@@ -148,6 +156,30 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+void BlinkLed1(void * pvParameters){
+	while(1){
+		HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5);
+		HAL_Delay(200);
+	}
+}
+void BlinkLed2(void * pvParameters){
+	while(1){
+		HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5); //deberia tener otros pines
+		HAL_Delay(400);
+	}
+}
+void BlinkLed3(void * pvParameters){
+	while(1){
+			HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5);
+			HAL_Delay(600);
+		}
+}
+void BlinkLed4(void * pvParameters){
+	while(1){
+			HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5);
+			HAL_Delay(800);
+		}
+}
 
 /* USER CODE END 4 */
 
