@@ -13,8 +13,31 @@
   * in the root directory of this software component.
   * If no LICENSE file comes with this software, it is provided AS-IS.
   *
-  ******************************************************************************
+
+que cambios tengo que hacer?
+en el cube mx
+	- pinout config
+		-sys>serialwire>timer4
+		-middleware&..>FreeRtos>interface>CMSIS_V2
+		-middleware&..>FreeRtos>advanced>Newlib settings>enable
+	-clock config
+	|	-mux en PLLCLK
+		-PLLMul>x4
+		la idea es que el SYSCLK quede en 16 (preguntar igual)
+	-proyect manager
+		-code generator> separar .c y .h
+		-nombre del proyecto
+		-toolchain>stm32cubeIDE
+en el IDE,
+	borrar:
+	-#include "cmsis_os.h", osKernelInitialize();, MX_FREERTOS_Init()(esta 2 veces);,osKernelStart();
+
+	incluir
+	#include "FreeRTOS.h",#include "task.h"en los includes privados
+	no deberia poner estos includes pq quedaron en los includes privados pero por las dudas
+	estan en cmsis_os.h
   */
+
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
@@ -49,12 +72,12 @@
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
-
 /* USER CODE BEGIN PFP */
 void BlinkLed1(void * pvParameters);
 void BlinkLed2(void * pvParameters);
 void BlinkLed3(void * pvParameters);
 void BlinkLed4(void * pvParameters);
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -95,12 +118,6 @@ int main(void)
 
   /* USER CODE END 2 */
 
-  /* Init scheduler */
-
-
-  /* Start scheduler */
-
-
   /* We should never get here as control is now taken by the scheduler */
 
   /* Infinite loop */
@@ -134,7 +151,9 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
-  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
+  RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+  RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI_DIV2;
+  RCC_OscInitStruct.PLL.PLLMUL = RCC_PLL_MUL4;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {
     Error_Handler();
@@ -144,7 +163,7 @@ void SystemClock_Config(void)
   */
   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2;
-  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_HSI;
+  RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
   RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
   RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV2;
   RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
@@ -158,29 +177,32 @@ void SystemClock_Config(void)
 /* USER CODE BEGIN 4 */
 void BlinkLed1(void * pvParameters){
 	while(1){
-		HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5);
-		HAL_Delay(200);
+		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_1);
+		HAL_Delay(20);
 	}
+
 }
 void BlinkLed2(void * pvParameters){
 	while(1){
-		HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5); //deberia tener otros pines
-		HAL_Delay(400);
+		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_4);
+		HAL_Delay(40);
 	}
+
 }
 void BlinkLed3(void * pvParameters){
 	while(1){
-			HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5);
-			HAL_Delay(600);
-		}
+		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_6);
+		HAL_Delay(60);
+	}
+
 }
 void BlinkLed4(void * pvParameters){
 	while(1){
-			HAL_GPIO_TogglePin(GPIOP, GPIO_PIN_5);
-			HAL_Delay(800);
-		}
-}
+		HAL_GPIO_TogglePin(GPIOA, GPIO_PIN_7);
+		HAL_Delay(80);
+	}
 
+}
 /* USER CODE END 4 */
 
 /**
